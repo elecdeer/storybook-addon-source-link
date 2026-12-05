@@ -23,7 +23,7 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "serve": "^14.2.4",
+    "serve": "^14.2.8",
     "storybook": "catalog:",
     "storybook-addon-source-link": "workspace:*"
   }
