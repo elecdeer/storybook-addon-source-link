@@ -31,3 +31,7 @@ catalogs:
 catalogMode: prefer
 overrides:
   vite@*: "catalog:"
+
+# esbuild ships its binary through optional platform packages, so its postinstall check is not needed.
+allowBuilds:
+  esbuild: false
