@@ -1,6 +1,6 @@
 {
   "name": "storybook-addon-source-link",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "Add a button to the Storybook toolbar that opens the file containing the Story in an IDE like VSCode.",
   "keywords": [
     "file",
