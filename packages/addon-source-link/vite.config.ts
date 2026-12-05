@@ -2,7 +2,7 @@ import { defineConfig } from "vite-plus";
 import type { PackUserConfig } from "vite-plus/pack";
 import packageJson from "./package.json" with { type: "json" };
 
-const NODE_TARGET = "node20.19";
+const NODE_TARGET = "node22.12";
 
 // reading the three types of entries from package.json, which has the following structure:
 // {

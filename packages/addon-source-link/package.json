@@ -59,14 +59,14 @@
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "storybook": "^10.0.0"
+    "storybook": "^11.0.0"
   },
   "bundler": {
     "managerEntries": [
-      "src/index.ts",
       "src/manager.ts"
     ],
     "previewEntries": [
+      "src/index.ts",
       "src/preview.tsx"
     ],
     "nodeEntries": [

@@ -25,13 +25,15 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForLoadState("networkidle");
 
     // Buttonストーリーに移動
-    await page.getByText("Button", { exact: true }).first().click();
+    // Storybook 11 のサイドバーではコンポーネント行のクリックで展開のみ行われるため、展開してからストーリーを選択する
+    await page.getByRole("row", { name: /^Button(\.|$)/ }).click();
+    await page.getByRole("row", { name: /^Primary(\.|$)/ }).click();
 
     // URLが変更されるまで待つ
     await page.waitForURL(/.*button.*/i, { timeout: 10000 });
 
     // source-linkアドオンのツールボタンが表示されていることを確認
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
 
     // JumpToIconが表示されていることを確認
@@ -48,12 +50,14 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForLoadState("networkidle");
 
     // Buttonストーリーにクリックで移動
-    await page.getByText("Button", { exact: true }).first().click();
+    // Storybook 11 のサイドバーではコンポーネント行のクリックで展開のみ行われるため、展開してからストーリーを選択する
+    await page.getByRole("row", { name: /^Button(\.|$)/ }).click();
+    await page.getByRole("row", { name: /^Primary(\.|$)/ }).click();
     await page.waitForURL(/.*button.*/i, { timeout: 10000 });
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
@@ -61,11 +65,13 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForTimeout(500);
 
     // ツールチップが表示されることを確認
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 「Powered by addon-source-link」リンクのみが表示されることを確認
@@ -96,7 +102,7 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
@@ -104,11 +110,13 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForTimeout(500);
 
     // ツールチップが表示されることを確認
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 「Powered by addon-source-link」リンクのみが表示されることを確認
@@ -135,16 +143,18 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForLoadState("networkidle");
 
     // Buttonストーリーにクリックで移動してからDocs tabに切り替え
-    await page.getByText("Button", { exact: true }).first().click();
+    // Storybook 11 のサイドバーではコンポーネント行のクリックで展開のみ行われるため、展開してからストーリーを選択する
+    await page.getByRole("row", { name: /^Button(\.|$)/ }).click();
+    await page.getByRole("row", { name: /^Primary(\.|$)/ }).click();
     await page.waitForURL(/.*button.*/i, { timeout: 10000 });
     await page.waitForLoadState("networkidle");
 
     // Docs tabをクリック（最初のリンクを選択）
-    await page.getByRole("link", { name: "Docs" }).click();
+    await page.getByRole("row", { name: /^Docs(\.|$)/ }).click();
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
@@ -152,11 +162,13 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForTimeout(500);
 
     // ツールチップが表示されることを確認
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 「Powered by addon-source-link」リンクのみが表示されることを確認
@@ -182,17 +194,16 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForLoadState("networkidle");
 
     // Headerストーリーに移動
-    await page.getByText("Header", { exact: true }).first().click();
-    await page.waitForURL(/.*header.*/i, { timeout: 10000 });
-    await page.waitForLoadState("networkidle");
+    // Storybook 11 のサイドバーではコンポーネント行のクリックで展開のみ行われる
+    await page.getByRole("row", { name: /^Header(\.|$)/ }).click();
 
     // WithCustomLinksストーリーに移動（ストーリー一覧から選択）
-    await page.locator('[data-item-id="example-header--with-custom-links"]').click();
+    await page.getByRole("row", { name: /^With Custom Links(\.|$)/ }).click();
     await page.waitForURL(/.*with-custom-links.*/i, { timeout: 10000 });
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
@@ -200,11 +211,13 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForTimeout(500);
 
     // ツールチップが表示されることを確認
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // カスタムリンクも表示されることを確認（undefinedでない限り）
@@ -257,17 +270,16 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForLoadState("networkidle");
 
     // Headerストーリーに移動
-    await page.getByText("Header", { exact: true }).first().click();
-    await page.waitForURL(/.*header.*/i, { timeout: 10000 });
-    await page.waitForLoadState("networkidle");
+    // Storybook 11 のサイドバーではコンポーネント行のクリックで展開のみ行われる
+    await page.getByRole("row", { name: /^Header(\.|$)/ }).click();
 
     // WithFunctionLinksストーリーに移動（ストーリー一覧から選択）
-    await page.locator('[data-item-id="example-header--with-function-links"]').click();
+    await page.getByRole("row", { name: /^With Function Links(\.|$)/ }).click();
     await page.waitForURL(/.*with-function-links.*/i, { timeout: 10000 });
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
@@ -275,11 +287,13 @@ test.describe("Storybook Demo (Build)", () => {
     await page.waitForTimeout(500);
 
     // ツールチップが表示されることを確認
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 関数型リンクが表示されることを確認（undefinedを返すものは除く）
