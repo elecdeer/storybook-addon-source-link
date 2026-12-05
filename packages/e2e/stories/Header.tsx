@@ -22,7 +22,6 @@ export const Header = ({
 	<header>
 		<div className="storybook-header">
 			<div>
-				{/** biome-ignore lint/a11y/noSvgWithoutTitle: template */}
 				<svg
 					width="32"
 					height="32"

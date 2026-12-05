@@ -3,7 +3,7 @@ name: Lint
 on:
   pull_request:
 
-concurrency: 
+concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
@@ -21,7 +21,7 @@ jobs:
 
       - name: Enable corepack
         run: corepack enable pnpm
-  
+
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
@@ -32,4 +32,4 @@ jobs:
         run: pnpm run -r type-check
 
       - name: lint
-        run: pnpm run -r lint
+        run: pnpm run lint

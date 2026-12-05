@@ -8,11 +8,11 @@ jobs:
   add-changeset:
     if: ${{ startsWith(github.head_ref, 'renovate/') }}
     runs-on: ubuntu-latest
-    
+
     permissions:
       contents: write
       pull-requests: write
-    
+
     steps:
       - name: Checkout Repo
         uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
@@ -27,14 +27,14 @@ jobs:
             const fs = require('fs');
             const path = require('path');
             const { execSync } = require('child_process');
-            
+
             const CHANGESET_DIR = '.changeset';
             const PACKAGE_NAME = 'storybook-addon-source-link';
-            
+
             function execCommand(command) {
               return execSync(command, { encoding: 'utf8' }).trim();
             }
-            
+
             function getChangedChangesetFiles() {
               // Get PR base branch and ensure it's fetched
               const baseSha = context.payload.pull_request.base.sha;
@@ -54,7 +54,7 @@ jobs:
                 !file.includes('README.md')
               );
             }
-            
+
             function isChangesetCreatedByBot(changesetFiles) {
               if (changesetFiles.length === 0) return false;
               
@@ -84,7 +84,7 @@ jobs:
                 return false;
               }
             }
-            
+
             function createChangesetContent(commitMessage) {
               return [
                 '---',
@@ -95,12 +95,12 @@ jobs:
                 ''
               ].join('\n');
             }
-            
+
             function setupGitConfig() {
               execCommand('git config --local user.email "action@github.com"');
               execCommand('git config --local user.name "GitHub Action"');
             }
-            
+
             function commitAndPush() {
               execCommand('git add .changeset/');
               
@@ -113,24 +113,24 @@ jobs:
                 console.log('Changeset committed and pushed');
               }
             }
-            
+
             // Main logic
             const stagedChangesets = getChangedChangesetFiles();
             console.log(`Found ${stagedChangesets.length} staged changeset files`);
-            
+
             const botCreated = isChangesetCreatedByBot(stagedChangesets);
-            
+
             // Determine action based on changeset state
             if (stagedChangesets.length > 0 && !botCreated) {
               console.log('Human-created changeset exists, skipping');
               return;
             }
-            
+
             const commitMessage = execCommand('git log --format="%s" -n 1');
             console.log(`Commit message: ${commitMessage}`);
-            
+
             const changesetContent = createChangesetContent(commitMessage);
-            
+
             let changesetPath;
             if (botCreated && stagedChangesets.length > 0) {
               changesetPath = stagedChangesets[0];
@@ -140,7 +140,7 @@ jobs:
               changesetPath = path.join(CHANGESET_DIR, `renovate-${timestamp}.md`);
               console.log(`Creating new changeset: ${changesetPath}`);
             }
-            
+
             fs.writeFileSync(changesetPath, changesetContent);
             setupGitConfig();
             commitAndPush();

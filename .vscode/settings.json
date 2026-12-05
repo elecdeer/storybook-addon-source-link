@@ -1,20 +1,14 @@
 {
-	"editor.defaultFormatter": "biomejs.biome",
-	"[typescript]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[typescriptreact]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[json]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
+	"editor.defaultFormatter": "oxc.oxc-vscode",
 	"editor.tabSize": 2,
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
 	"editor.codeActionsOnSave": {
-		"source.organizeImports.biome": "explicit"
+		"source.fixAll.oxc": "explicit"
 	},
 	"[markdown]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
-	"biome.lsp.bin": "node_modules/@biomejs/biome/bin/biome"
+	"oxc.disableNestedConfig": true,
+	"oxc.fmt.disableNestedConfig": true
 }
