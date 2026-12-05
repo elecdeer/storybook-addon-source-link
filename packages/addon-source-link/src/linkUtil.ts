@@ -1,14 +1,14 @@
 import { join, normalize, parse } from "@std/path/posix";
 
 export const getFileUrl = (rootPath: string, importPath: string) => {
-	return new URL(`file:///${join(rootPath, importPath)}`);
+  return new URL(`file:///${join(rootPath, importPath)}`);
 };
 
 /**
  * Joins path segments into a path.
  */
 export const joinPath = (...paths: [string, ...string[]]): string => {
-	return join(...paths);
+  return join(...paths);
 };
 
 /**
@@ -18,7 +18,7 @@ export const joinPath = (...paths: [string, ...string[]]): string => {
  *   -> { root: "", dir: "./src/stories", base: "Button.stories.tsx", ext: ".tsx", name: "Button.stories" }
  */
 export const parsePath = (path: string) => {
-	return parse(path);
+  return parse(path);
 };
 
 /**
@@ -27,5 +27,5 @@ export const parsePath = (path: string) => {
  * @example "./src/stories/Button.stories.tsx" -> "src/stories/Button.stories.tsx"
  */
 export const normalizePath = (path: string) => {
-	return normalize(path);
+  return normalize(path);
 };

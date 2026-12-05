@@ -6,18 +6,18 @@
 import type { PresetProperty } from "storybook/internal/types";
 
 export const env: PresetProperty<"env"> = (base, _config) => {
-	if (_config.configType !== "DEVELOPMENT") {
-		return {
-			...base,
-			SOURCE_LINK_PROJECT_ROOT_PATH: "",
-		};
-	}
+  if (_config.configType !== "DEVELOPMENT") {
+    return {
+      ...base,
+      SOURCE_LINK_PROJECT_ROOT_PATH: "",
+    };
+  }
 
-	// Storybook uses process.cwd() as the root path for the project
-	const workingDir = process.cwd();
+  // Storybook uses process.cwd() as the root path for the project
+  const workingDir = process.cwd();
 
-	return {
-		...base,
-		SOURCE_LINK_PROJECT_ROOT_PATH: workingDir,
-	};
+  return {
+    ...base,
+    SOURCE_LINK_PROJECT_ROOT_PATH: workingDir,
+  };
 };

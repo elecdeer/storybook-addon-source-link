@@ -16,21 +16,21 @@ const NODE_TARGET = "node20.19";
 const { managerEntries, previewEntries, nodeEntries } = packageJson.bundler;
 
 const commonConfig: PackUserConfig = {
-	// Each config writes into the same dist directory, so cleaning would delete the output of the others.
-	clean: false,
-	format: ["esm"],
-	treeshake: true,
-	// package.json exports point to `.js` files, so keep the extension independent of the platform.
-	fixedExtension: false,
-	deps: {
-		/*
+  // Each config writes into the same dist directory, so cleaning would delete the output of the others.
+  clean: false,
+  format: ["esm"],
+  treeshake: true,
+  // package.json exports point to `.js` files, so keep the extension independent of the platform.
+  fixedExtension: false,
+  deps: {
+    /*
 			The following packages are provided by Storybook and should always be externalized
 			Meaning they shouldn't be bundled with the addon, and they shouldn't be regular dependencies either
 		*/
-		neverBundle: ["react", "react-dom", "@storybook/icons"],
-		// `@std/path` is a devDependency installed from JSR and is intentionally bundled into the output.
-		onlyBundle: ["@jsr/std__path"],
-	},
+    neverBundle: ["react", "react-dom", "@storybook/icons"],
+    // `@std/path` is a devDependency installed from JSR and is intentionally bundled into the output.
+    onlyBundle: ["@jsr/std__path"],
+  },
 };
 
 const packConfigs: PackUserConfig[] = [];
@@ -41,13 +41,13 @@ const packConfigs: PackUserConfig[] = [];
 	they won't have types generated for them as they're usually loaded automatically by Storybook
 */
 if (managerEntries.length) {
-	packConfigs.push({
-		...commonConfig,
-		entry: managerEntries,
-		platform: "browser",
-		target: "esnext", // we can use esnext for manager entries since Storybook will bundle the addon's manager entries again anyway
-		dts: true,
-	});
+  packConfigs.push({
+    ...commonConfig,
+    entry: managerEntries,
+    platform: "browser",
+    target: "esnext", // we can use esnext for manager entries since Storybook will bundle the addon's manager entries again anyway
+    dts: true,
+  });
 }
 
 /*
@@ -56,13 +56,13 @@ if (managerEntries.length) {
 	they'll have types generated for them so they can be imported by users when setting up Portable Stories or using CSF factories
 */
 if (previewEntries.length) {
-	packConfigs.push({
-		...commonConfig,
-		entry: previewEntries,
-		platform: "browser",
-		target: "esnext", // we can use esnext for preview entries since Storybook will bundle the addon's preview entries again anyway
-		dts: true,
-	});
+  packConfigs.push({
+    ...commonConfig,
+    entry: previewEntries,
+    platform: "browser",
+    target: "esnext", // we can use esnext for preview entries since Storybook will bundle the addon's preview entries again anyway
+    dts: true,
+  });
 }
 
 /*
@@ -71,14 +71,14 @@ if (previewEntries.length) {
 	they won't have types generated for them as they're usually loaded automatically by Storybook
 */
 if (nodeEntries.length) {
-	packConfigs.push({
-		...commonConfig,
-		entry: nodeEntries,
-		platform: "node",
-		target: NODE_TARGET,
-	});
+  packConfigs.push({
+    ...commonConfig,
+    entry: nodeEntries,
+    platform: "node",
+    target: NODE_TARGET,
+  });
 }
 
 export default defineConfig({
-	pack: packConfigs,
+  pack: packConfigs,
 });
