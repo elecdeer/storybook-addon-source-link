@@ -45,11 +45,11 @@
   "dependencies": {
     "@storybook/addon-docs": "catalog:",
     "@storybook/icons": "catalog:",
-    "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
-    "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+    "react": "catalog:supported",
+    "react-dom": "catalog:supported"
   },
   "devDependencies": {
-    "@std/path": "jsr:^1.1.6",
+    "@std/path": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
@@ -59,7 +59,7 @@
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "storybook": "^11.0.0"
+    "storybook": "catalog:supported"
   },
   "bundler": {
     "managerEntries": [
