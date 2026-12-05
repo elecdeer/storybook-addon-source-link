@@ -1,6 +1,6 @@
 {
-  "private": true,
   "name": "e2e",
+  "private": true,
   "type": "module",
   "scripts": {
     "storybook": "storybook dev -p 6006",
@@ -10,8 +10,11 @@
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "build-and-test": "pnpm build-storybook && pnpm test:build",
-    "lint": "biome check",
     "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "catalog:",
+    "react-dom": "catalog:"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",
@@ -23,9 +26,5 @@
     "serve": "^14.2.4",
     "storybook": "catalog:",
     "storybook-addon-source-link": "workspace:*"
-  },
-  "dependencies": {
-    "react": "catalog:",
-    "react-dom": "catalog:"
   }
 }

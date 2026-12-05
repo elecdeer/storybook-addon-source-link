@@ -1,92 +1,91 @@
 {
-	"name": "storybook-addon-source-link",
-	"version": "2.0.1",
-	"description": "Add a button to the Storybook toolbar that opens the file containing the Story in an IDE like VSCode.",
-	"keywords": [
-		"file",
-		"vscode",
-		"link",
-		"open",
-		"storybook-addon"
-	],
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/elecdeer/storybook-addon-source-link/tree/main.git"
-	},
-	"type": "module",
-	"license": "MIT",
-	"author": "elecdeer",
-	"exports": {
-		".": {
-			"types": "./dist/index.d.ts",
-			"default": "./dist/index.js"
-		},
-		"./preset": "./dist/preset.js",
-		"./preview": "./dist/preview.js",
-		"./manager": "./dist/manager.js",
-		"./manager-helpers": "./dist/manager-helpers.js",
-		"./package.json": "./package.json"
-	},
-	"files": [
-		"dist/**/*",
-		"README.md",
-		"*.js",
-		"*.d.ts"
-	],
-	"scripts": {
-		"build": "tsup",
-		"test": "echo \"Error: no test specified\" && exit 1",
-		"lint": "biome check",
-		"type-check": "tsc --noEmit"
-	},
-	"peerDependencies": {
-		"storybook": "^10.0.0"
-	},
-	"dependencies": {
-		"@storybook/icons": "catalog:",
-		"@storybook/addon-docs": "catalog:",
-		"react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
-		"react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
-	},
-	"devDependencies": {
-		"@std/path": "jsr:^1.1.1",
-		"@types/node": "catalog:",
-		"@types/react": "catalog:",
-		"@types/react-dom": "catalog:",
-		"react": "catalog:",
-		"react-dom": "catalog:",
-		"storybook": "catalog:",
-		"tsup": "catalog:"
-	},
-	"publishConfig": {
-		"access": "public",
-		"provenance": true
-	},
-	"bundler": {
-		"managerEntries": [
-			"src/index.ts",
-			"src/manager.ts"
-		],
-		"previewEntries": [
-			"src/preview.tsx"
-		],
-		"nodeEntries": [
-			"src/preset.ts"
-		]
-	},
-	"storybook": {
-		"displayName": "source-link",
-		"supportedFrameworks": [
-			"react",
-			"vue",
-			"angular",
-			"web-components",
-			"ember",
-			"html",
-			"svelte",
-			"preact",
-			"react-native"
-		],
-		"icon": "https://user-images.githubusercontent.com/321738/63501763-88dbf600-c4cc-11e9-96cd-94adadc2fd72.png"
-	}
+  "name": "storybook-addon-source-link",
+  "version": "2.0.1",
+  "description": "Add a button to the Storybook toolbar that opens the file containing the Story in an IDE like VSCode.",
+  "keywords": [
+    "file",
+    "link",
+    "open",
+    "storybook-addon",
+    "vscode"
+  ],
+  "license": "MIT",
+  "author": "elecdeer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elecdeer/storybook-addon-source-link/tree/main.git"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "*.js",
+    "*.d.ts"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./preset": "./dist/preset.js",
+    "./preview": "./dist/preview.js",
+    "./manager": "./dist/manager.js",
+    "./manager-helpers": "./dist/manager-helpers.js",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "vp pack",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@storybook/addon-docs": "catalog:",
+    "@storybook/icons": "catalog:",
+    "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+    "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@std/path": "jsr:^1.1.1",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "storybook": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "storybook": "^10.0.0"
+  },
+  "bundler": {
+    "managerEntries": [
+      "src/index.ts",
+      "src/manager.ts"
+    ],
+    "previewEntries": [
+      "src/preview.tsx"
+    ],
+    "nodeEntries": [
+      "src/preset.ts"
+    ]
+  },
+  "storybook": {
+    "displayName": "source-link",
+    "supportedFrameworks": [
+      "react",
+      "vue",
+      "angular",
+      "web-components",
+      "ember",
+      "html",
+      "svelte",
+      "preact",
+      "react-native"
+    ],
+    "icon": "https://user-images.githubusercontent.com/321738/63501763-88dbf600-c4cc-11e9-96cd-94adadc2fd72.png"
+  }
 }

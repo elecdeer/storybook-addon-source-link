@@ -46,10 +46,7 @@ You can modify or add links using `.storybook/preview.ts` or the parameters of a
 
 ```ts
 import type { Preview } from "@storybook/react";
-import {
-  type SourceLinkParameter,
-  getFileUrl,
-} from "storybook-addon-source-link";
+import { type SourceLinkParameter, getFileUrl } from "storybook-addon-source-link";
 
 const preview: Preview = {
   parameters: {
@@ -74,7 +71,7 @@ const preview: Preview = {
           if (!rootPath) return undefined;
           const href = `https://github.com/elecdeer/storybook-addon-source-link/blob/-/packages/e2e${importPath.replace(
             /^\./,
-            ""
+            "",
           )}`;
           return {
             label: importPath,

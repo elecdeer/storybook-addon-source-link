@@ -3,15 +3,15 @@ import { EVENTS } from "../constants";
 import type { LinkEntry, ResolveContext } from "../types";
 
 export const resolveLinks = async (
-	context: ResolveContext,
+  context: ResolveContext,
 ): Promise<(LinkEntry & { id: string })[]> => {
-	const channel = addons.getChannel();
+  const channel = addons.getChannel();
 
-	return new Promise((resolve) => {
-		channel.on(EVENTS.RESPONSE_RESOLVABLE_PARAM, (resolvedParam) => {
-			resolve(resolvedParam);
-		});
+  return new Promise((resolve) => {
+    channel.on(EVENTS.RESPONSE_RESOLVABLE_PARAM, (resolvedParam) => {
+      resolve(resolvedParam);
+    });
 
-		channel.emit(EVENTS.REQUEST_RESOLVABLE_PARAM, context);
-	});
+    channel.emit(EVENTS.REQUEST_RESOLVABLE_PARAM, context);
+  });
 };
