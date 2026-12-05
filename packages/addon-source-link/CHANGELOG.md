@@ -1,5 +1,19 @@
 # storybook-addon-source-link
 
+## 3.0.0
+
+### Major Changes
+
+- [#82](https://github.com/elecdeer/storybook-addon-source-link/pull/82) [`a6ab42e`](https://github.com/elecdeer/storybook-addon-source-link/commit/a6ab42ea56079c870b2a48c9784fbf82c52f2fc0) Thanks [@elecdeer](https://github.com/elecdeer)! - Support Storybook 11 and drop support for Storybook 10, since Storybook 11 removed the tooltip and icon button components the toolbar menu was built with. The addon now also provides a `definePreviewAddon` default export for CSF Next.
+
+### Patch Changes
+
+- [#79](https://github.com/elecdeer/storybook-addon-source-link/pull/79) [`ae94adf`](https://github.com/elecdeer/storybook-addon-source-link/commit/ae94adff7d138ddee78f5f62d7d7f4f1bf17f99f) Thanks [@elecdeer](https://github.com/elecdeer)! - Build the package with Vite+ (`vp pack`, powered by tsdown) instead of tsup
+
+- [#89](https://github.com/elecdeer/storybook-addon-source-link/pull/89) [`e2fb29b`](https://github.com/elecdeer/storybook-addon-source-link/commit/e2fb29b0142e80b04d595c08273edc3ba7468a38) Thanks [@elecdeer](https://github.com/elecdeer)! - Narrow the `react` and `react-dom` dependency ranges to `^18.0.0 || ^19.0.0`, matching the React versions Storybook 11 supports.
+
+- [#90](https://github.com/elecdeer/storybook-addon-source-link/pull/90) [`b04e6a6`](https://github.com/elecdeer/storybook-addon-source-link/commit/b04e6a6f2857bad5ba3a8ad92bef39d2213c2747) Thanks [@elecdeer](https://github.com/elecdeer)! - Remove the `./manager-helpers` export, which pointed to a file that was never built
+
 ## 2.0.1
 
 ### Patch Changes
