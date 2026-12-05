@@ -10,6 +10,7 @@ This addon adds links to open the source code of story or components in your edi
 
 - `v1.x.x`: Storybook 9.x
 - `v2.x.x`: Storybook 10.x
+- `v3.x.x`: Storybook 11.x
 
 ### 1. Install the addon.
 
@@ -38,6 +39,18 @@ const config: StorybookConfig = {
 };
 
 export default config;
+```
+
+If you use CSF Next (`definePreview`), also add the addon to `addons` in `.storybook/preview.ts` so that the `sourceLink` parameter is typed.
+
+```ts
+// .storybook/preview.ts
+import { definePreview } from "@storybook/your-framework";
+import sourceLink from "storybook-addon-source-link";
+
+export default definePreview({
+  addons: [sourceLink()],
+});
 ```
 
 ### 3. (Optional) Configure the addon.

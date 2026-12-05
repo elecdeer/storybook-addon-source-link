@@ -25,13 +25,15 @@ test.describe("Storybook Demo", () => {
     await page.waitForLoadState("networkidle");
 
     // Buttonストーリーに移動
-    await page.getByText("Button", { exact: true }).first().click();
+    // Storybook 11 のサイドバーではコンポーネント行のクリックで展開のみ行われるため、展開してからストーリーを選択する
+    await page.getByRole("row", { name: /^Button(\.|$)/ }).click();
+    await page.getByRole("row", { name: /^Primary(\.|$)/ }).click();
 
     // URLが変更されるまで待つ
     await page.waitForURL(/.*button.*/i, { timeout: 10000 });
 
     // source-linkアドオンのツールボタンが表示されていることを確認
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
 
     // JumpToIconが表示されていることを確認
@@ -48,16 +50,18 @@ test.describe("Storybook Demo", () => {
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
     // ツールチップ内のリンクを取得
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを全て取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 少なくとも1つのリンクが存在することを確認
@@ -98,16 +102,18 @@ test.describe("Storybook Demo", () => {
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
     // ツールチップ内のリンクを取得
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを全て取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 少なくとも1つのリンクが存在することを確認
@@ -148,16 +154,18 @@ test.describe("Storybook Demo", () => {
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
     // ツールチップ内のリンクを取得
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを全て取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 少なくとも1つのリンクが存在することを確認
@@ -198,16 +206,18 @@ test.describe("Storybook Demo", () => {
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
     // ツールチップ内のリンクを取得
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを全て取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 期待されるリンク数を確認（デフォルト + カスタム、Copy import pathが表示されない場合は4）
@@ -269,16 +279,18 @@ test.describe("Storybook Demo", () => {
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
     // ツールチップ内のリンクを取得
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // ツールチップ内のリンク/ボタンを全て取得
-    const links = tooltip.locator("a[href], button");
+    const links = tooltip.getByRole("list").locator("a[href], button");
+    // リンクは非同期で解決されるため、表示されるまで待つ
+    await expect(links.first()).toBeVisible();
     const linkCount = await links.count();
 
     // 少なくとも3つのリンクが存在することを確認（関数型リンク + Powered by）
@@ -335,12 +347,12 @@ test.describe("Storybook Demo", () => {
     await page.waitForLoadState("networkidle");
 
     // source-linkアドオンのツールボタンをクリック
-    const sourceLinkButton = page.locator('button[title="Open source file"]');
+    const sourceLinkButton = page.getByRole("button", { name: "Open source file" });
     await expect(sourceLinkButton).toBeVisible();
     await sourceLinkButton.click();
 
     // ツールチップが表示されるのを待つ
-    const tooltip = page.locator('[data-testid="tooltip"]');
+    const tooltip = page.getByRole("dialog", { name: "Open source file" });
     await expect(tooltip).toBeAttached({ timeout: 10000 });
 
     // editor typeのリンク（ボタン）が表示されることを確認
