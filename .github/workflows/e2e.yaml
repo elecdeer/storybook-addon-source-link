@@ -19,7 +19,8 @@ jobs:
       - name: Get Playwright version
         id: get-version
         run: |
-          VERSION=$(yq '.catalogs.default["@playwright/test"].version' pnpm-lock.yaml)
+          # pnpm 12 prepends a document for its own version to the lockfile, so pick the one holding the catalogs.
+          VERSION=$(yq 'select(has("catalogs")) | .catalogs.default["@playwright/test"].version' pnpm-lock.yaml)
           echo "version=$VERSION" >> $GITHUB_OUTPUT
 
   e2e:
